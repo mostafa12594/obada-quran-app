@@ -38,9 +38,8 @@ jobs:
         run: |
           if [ -f "www/icon.png" ]; then
             for d in android/app/src/main/res/mipmap-*; do
-              cp www/icon.png "$d/ic_launcher.png"
-              cp www/icon.png "$d/ic_launcher_round.png"
-              cp www/icon.png "$d/ic_launcher_foreground.png"
+              [ -f "$d/ic_launcher.png" ] && cp www/icon.png "$d/ic_launcher.png"
+              [ -f "$d/ic_launcher_round.png" ] && cp www/icon.png "$d/ic_launcher_round.png"
             done
           fi
 
