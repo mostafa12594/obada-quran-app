@@ -34,6 +34,16 @@ jobs:
           fi
           npx cap sync android
 
+      - name: Apply App Icon
+        run: |
+          if [ -f "www/icon.png" ]; then
+            for d in android/app/src/main/res/mipmap-*; do
+              cp www/icon.png "$d/ic_launcher.png"
+              cp www/icon.png "$d/ic_launcher_round.png"
+              cp www/icon.png "$d/ic_launcher_foreground.png"
+            done
+          fi
+
       - name: Build Debug APK
         working-directory: android
         run: |
